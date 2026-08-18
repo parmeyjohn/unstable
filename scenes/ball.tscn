@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dyu4cl45acpur"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1dj2"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.007843138, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fvvy2"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_n1dj2")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n1dj2"]
+
+[node name="Ball" type="RigidBody3D" unique_id=860153626]
+disable_mode = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1246375755]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_fvvy2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1011783050]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("SphereShape3D_n1dj2")

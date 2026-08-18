@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://w3qpoev38j8x"]
+
+[ext_resource type="Script" uid="uid://b2lc0sscw3agf" path="res://scripts/main.gd" id="1_bl13t"]
+[ext_resource type="Script" uid="uid://bamufdjiei543" path="res://scripts/box.gd" id="1_errlg"]
+[ext_resource type="Script" uid="uid://crkr35a6ou1q6" path="res://scripts/launcher.gd" id="3_iyx0m"]
+
+[sub_resource type="Environment" id="Environment_mf4mk"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 1.12
+ambient_light_source = 2
+
+[sub_resource type="Curve3D" id="Curve3D_errlg"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.41436526, -2.9563904e-05, 0.4420409, 0, 0, 0, 0, 0, 0, -0.41069517, -2.9563904e-05, 0.20898917, 0, 0, 0, 0, 0, 0, -0.4125302, -2.9563904e-05, 0.01263847, 0, 0, 0, 0, 0, 0, -0.4125302, -2.9563904e-05, -0.18738234, 0, 0, 0, 0, 0, 0, -0.42032123, -2.9563904e-05, -0.41246668, 0, 0, 0, 0, 0, 0, -0.20811273, -2.9563904e-05, -0.42744607, 0, 0, 0, 0, 0, 0, -0.20811273, -2.9563904e-05, -0.19027187, 0, 0, 0, 0, 0, 0, -0.20062305, -2.9563904e-05, 0.011950316, 0, 0, 0, 0, 0, 0, -0.19313325, -2.9563904e-05, 0.23414506, 0, 0, 0, 0, 0, 0, -0.18814017, -2.9563904e-05, 0.4138982, 0, 0, 0, 0, 0, 0, -0.008387099, -2.9563904e-05, 0.4388639, 0, 0, 0, 0, 0, 0, -0.0033938987, -2.9563904e-05, 0.23664165, 0, 0, 0, 0, 0, 0, -0.008387099, -2.9563904e-05, 0.03691605, 0, 0, 0, 0, 0, 0, -0.0033938987, -2.9563904e-05, -0.21274102, 0, 0, 0, 0, 0, 0, 0.0015991824, -2.9563904e-05, -0.45241177, 0, 0, 0, 0, 0, 0, 0.19633172, -2.9563904e-05, -0.4574049, 0, 0, 0, 0, 0, 0, 0.20132492, -2.9563904e-05, -0.21773416, 0, 0, 0, 0, 0, 0, 0.2088146, -2.9563904e-05, 0.024433166, 0, 0, 0, 0, 0, 0, 0.22129749, -2.9563904e-05, 0.24163482, 0, 0, 0, 0, 0, 0, 0.21630429, -2.9563904e-05, 0.43387073, 0, 0, 0, 0, 0, 0, 0.41602993, -2.9563904e-05, 0.43387073, 0, 0, 0, 0, 0, 0, 0.40105057, -2.9563904e-05, 0.21666913, 0, 0, 0, 0, 0, 0, 0.381078, -2.9563904e-05, -0.008022251, 0, 0, 0, 0, 0, 0, 0.3835746, -2.9563904e-05, -0.22772047, 0, 0, 0, 0, 0, 0, 0.3885677, -2.9563904e-05, -0.4349358),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ij1v8"]
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ij1v8"]
+size = Vector3(1, 0.001, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_errlg"]
+size = Vector3(1, 0.001, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bl13t"]
+size = Vector3(1, 0.001, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iyx0m"]
+size = Vector3(1, 0.001, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74lek"]
+size = Vector3(1, 0.001, 1)
+
+[node name="Main" type="Node3D" unique_id=65130809]
+script = ExtResource("1_bl13t")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1149047144]
+environment = SubResource("Environment_mf4mk")
+
+[node name="Box" type="Node3D" parent="." unique_id=412701130]
+script = ExtResource("1_errlg")
+
+[node name="SpawnPath" type="Path3D" parent="Box" unique_id=1256361748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7662649, 0)
+curve = SubResource("Curve3D_errlg")
+
+[node name="SpawnLocation" type="PathFollow3D" parent="Box/SpawnPath" unique_id=1591753828]
+transform = Transform3D(0.999876, 0, -0.01574604, 0, 1, 0, 0.01574604, 0, 0.999876, -0.41436526, -2.9563904e-05, 0.4420409)
+
+[node name="Floor" type="MeshInstance3D" parent="Box" unique_id=1356101723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.021558493, 0)
+mesh = SubResource("PlaneMesh_ij1v8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box/Floor" unique_id=926981986]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Floor/StaticBody3D" unique_id=644570581]
+shape = SubResource("BoxShape3D_ij1v8")
+
+[node name="Wall" type="MeshInstance3D" parent="Box" unique_id=461280032]
+transform = Transform3D(1.4169421e-15, 4.371139e-08, -1, 0.74158835, -4.371139e-08, 0, -3.2415855e-08, -1, -4.371139e-08, -0.0027872324, 0.33964595, 0.48761398)
+mesh = SubResource("PlaneMesh_ij1v8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box/Wall" unique_id=1664724566]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Wall/StaticBody3D" unique_id=1037569522]
+shape = SubResource("BoxShape3D_errlg")
+
+[node name="Wall2" type="MeshInstance3D" parent="Box" unique_id=1427808134]
+transform = Transform3D(-3.2415855e-08, -1, 0, 0.74158835, -4.371139e-08, 0, 0, 0, 1, 0.50820744, 0.33964595, 0)
+mesh = SubResource("PlaneMesh_ij1v8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box/Wall2" unique_id=1476744689]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Wall2/StaticBody3D" unique_id=968587415]
+shape = SubResource("BoxShape3D_bl13t")
+
+[node name="Wall3" type="MeshInstance3D" parent="Box" unique_id=82002167]
+transform = Transform3D(-0.032358386, 0.9877872, 0, -0.7411282, -0.043127757, 0, 0, 0, 1, -0.5011655, 0.33964595, 0)
+mesh = SubResource("PlaneMesh_ij1v8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box/Wall3" unique_id=1899267068]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Wall3/StaticBody3D" unique_id=1256438054]
+shape = SubResource("BoxShape3D_iyx0m")
+
+[node name="Wall4" type="MeshInstance3D" parent="Box" unique_id=607593484]
+transform = Transform3D(1.4169421e-15, 4.371139e-08, 1, 0.74158835, -4.371139e-08, 0, 3.2415855e-08, 1, -4.371139e-08, -0.002514869, 0.34171313, -0.5046462)
+mesh = SubResource("PlaneMesh_ij1v8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box/Wall4" unique_id=1347871496]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Wall4/StaticBody3D" unique_id=2023239044]
+shape = SubResource("BoxShape3D_74lek")
+
+[node name="CameraPoint" type="Node3D" parent="." unique_id=1011519297]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPoint" unique_id=1019585457]
+transform = Transform3D(1, 0, 0, 0, 0.78628844, 0.6178596, 0, -0.6178596, 0.78628844, 0, 1.6541444, 1.5820085)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraPoint/Camera3D" unique_id=1091062017]
+
+[node name="Launcher" type="Node3D" parent="CameraPoint" unique_id=608676404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.63067037)
+script = ExtResource("3_iyx0m")
